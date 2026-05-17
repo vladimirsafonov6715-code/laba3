@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Резюме Владимира Сафонова</title>
+  <style>
+    /* Общие стили */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #fafafa;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 60px 0;
+    }
+
+    h1, h2, h3 {
+      margin-bottom: 20px;
+      color: #222;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+    }
+
+    h2 {
+      font-size: 2rem;
+      position: relative;
+      padding-bottom: 10px;
+    }
+
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 60px;
+      height: 3px;
+      background-color: #4a6cf7;
+    }
+
+    p {
+      margin-bottom: 15px;
+    }
+
+    /* Анимации при прокрутке */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+
+    .fade-in.appear {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Шапка */
+    header {
+      background-color: white;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+    }
+
+    .nav-links a {
+      margin-left: 25px;
+      text-decoration: none;
+      color: #444;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #4a6cf7;
+    }
+
+    /* Hero секция */
+    .hero {
+      text-align: center;
+      padding: 80px 0;
+    }
+
+    .hero h1 {
+      font-weight: 700;
+    }
+
+    .hero p.subtitle {
+      font-size: 1.2rem;
+      color: #555;
+      margin-bottom: 30px;
+    }
+
+    .hero p.description {
+      max-width: 700px;
+      margin: 0 auto 40px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      background-color: #4a6cf7;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: background-color 0.3s, transform 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: #3a5bf5;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border: 2px solid #4a6cf7;
+      color: #4a6cf7;
+      margin-left: 15px;
+    }
+
+    .btn-outline:hover {
+      background-color: #4a6cf7;
+      color: white;
+    }
+
+    /* Опыт работы */
+    .job {
+      margin-bottom: 30px;
+      border-left: 3px solid #e0e0e0;
+      padding-left: 20px;
+      transition: border-color 0.3s;
+    }
+
+    .job:hover {
+      border-color: #4a6cf7;
+    }
+
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .job-title {
+      font-weight: 600;
+      font-size: 1.2rem;
+    }
+
+    .job-company {
+      font-weight: 500;
+      color: #4a6cf7;
+    }
+
+    .job-period {
+      color: #777;
+    }
+
+    .job-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.4s ease;
+      padding: 0 0 0 0;
+    }
+
+    .job-content.show {
+      max-height: 500px;
+      padding: 15px 0 0 0;
+    }
+
+    /* Образование */
+    .education-item {
+      margin-bottom: 25px;
+    }
+
+    /* Навыки */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .skill-item {
+      position: relative;
+      padding: 12px;
+      background: white;
+      border: 1px solid #eee;
+      border-radius: 8px;
+      text-align: center;
+      cursor: default;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .skill-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .skill-tooltip {
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: #333;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s, transform 0.3s;
+    }
+
+    .skill-item:hover .skill-tooltip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .skill-tooltip::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      margin-left: -5px;
+      border-width: 5px;
+      border-style: solid;
+      border-color: #333 transparent transparent transparent;
+    }
+
+    /* Таблица оценок */
+    .grades-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .grades-table th,
+    .grades-table td {
+      padding: 14px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+
+    .grades-table th {
+      background-color: #f8f9ff;
+      font-weight: 600;
+    }
+
+    .grades-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Форма обратной связи */
+    .contact-form {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 1rem;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #4a6cf7;
+    }
+
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .error {
+      color: #e74c3c;
+      font-size: 0.9rem;
+      margin-top: 5px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 30px 0;
+      color: #777;
+      font-size: 0.9rem;
+      border-top: 1px solid #eee;
+    }
+
+    /* Адаптивность */
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2rem;
+      }
+
+      h2 {
+        font-size: 1.6rem;
+      }
+
+      .btn {
+        display: block;
+        width: 100%;
+        margin-bottom: 15px;
+      }
+
+      .btn-outline {
+        margin-left: 0;
+      }
+
+      nav {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .nav-links a {
+        margin-left: 0;
+      }
+
+      .hero {
+        padding: 50px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Шапка -->
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">Владимир Сафонов</div>
+        <div class="nav-links">
+          <a href="#experience">Опыт</a>
+          <a href="#education">Образование</a>
+          <a href="#skills">Навыки</a>
+          <a href="#contact">Контакты</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Главная секция -->
+  <section id="hero" class="hero fade-in">
+    <div class="container">
+      <h1>Владимир Сафонов</h1>
+      <p class="subtitle">Студент / Веб-разработчик</p>
+      <p class="description">
+        Увлечённый веб-разработкой студент с опытом создания адаптивных и интерактивных сайтов.
+        Стремлюсь к созданию чистого, эффективного и пользовательского кода.
+      </p>
+      <a href="#contact" class="btn btn-outline">Связаться со мной</a>
+      <button class="btn" onclick="alert('Функция скачивания резюме временно недоступна.')">Скачать резюме</button>
+    </div>
+  </section>
+
+  <!-- Опыт работы -->
+  <section id="experience" class="fade-in">
+    <div class="container">
+      <h2>Опыт работы</h2>
+      <div class="job">
+        <div class="job-header" onclick="toggleJob(this)">
+          <div>
+            <div class="job-title">Младший веб-разработчик</div>
+            <div class="job-company">IT-стартап «WebNova»</div>
+          </div>
+          <div class="job-period">Июнь 2023 — Август 2023</div>
+        </div>
+        <div class="job-content">
+          <p>Разработка и поддержка корпоративного сайта на HTML, CSS и JavaScript. Интеграция с REST API для отображения динамических данных. Участие в командной разработке с использованием Git.</p>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="job-header" onclick="toggleJob(this)">
+          <div>
+            <div class="job-title">Стажёр-фронтенд разработчик</div>
+            <div class="job-company">Digital Agency «PixelCraft»</div>
+          </div>
+          <div class="job-period">Январь 2023 — Май 2023</div>
+        </div>
+        <div class="job-content">
+          <p>Верстка адаптивных макетов по Figma. Создание интерактивных компонентов с использованием Vanilla JS. Оптимизация скорости загрузки страниц и кросс-браузерная совместимость.</p>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="job-header" onclick="toggleJob(this)">
+          <div>
+            <div class="job-title">Технический помощник</div>
+            <div class="job-company">Университетская лаборатория ИТ</div>
+          </div>
+          <div class="job-period">Сентябрь 2022 — Декабрь 2022</div>
+        </div>
+        <div class="job-content">
+          <p>Поддержка студентов в освоении основ HTML/CSS. Помощь в отладке учебных проектов. Подготовка обучающих материалов по базовому вебу.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Образование -->
+  <section id="education" class="fade-in">
+    <div class="container">
+      <h2>Образование</h2>
+      <div class="education-item">
+        <h3>Московский государственный университет информационных технологий</h3>
+        <p><strong>Специальность:</strong> Прикладная информатика в дизайне</p>
+        <p><strong>Годы обучения:</strong> 2021 — 2025 (ожидаемый выпуск)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Навыки -->
+  <section id="skills" class="fade-in">
+    <div class="container">
+      <h2>Навыки</h2>
+      <div class="skills-grid">
+        <div class="skill-item">
+          <span>HTML5</span>
+          <div class="skill-tooltip">Семантическая верстка, доступность</div>
+        </div>
+        <div class="skill-item">
+          <span>CSS3</span>
+          <div class="skill-tooltip">Flexbox, Grid, анимации, препроцессоры</div>
+        </div>
+        <div class="skill-item">
+          <span>JavaScript</span>
+          <div class="skill-tooltip">ES6+, DOM, асинхронность, работа с API</div>
+        </div>
+        <div class="skill-item">
+          <span>Git</span>
+          <div class="skill-tooltip">Работа с репозиториями, ветвление, pull request</div>
+        </div>
+        <div class="skill-item">
+          <span>Адаптивность</span>
+          <div class="skill-tooltip">Mobile-first подход, медиа-запросы</div>
+        </div>
+        <div class="skill-item">
+          <span>Figma</span>
+          <div class="skill-tooltip">Чтение макетов, экспорт ресурсов</div>
+        </div>
+        <div class="skill-item">
+          <span>Командная работа</span>
+          <div class="skill-tooltip">Agile, Scrum, коммуникация</div>
+        </div>
+        <div class="skill-item">
+          <span>Решение проблем</span>
+          <div class="skill-tooltip">Анализ, debugging, креативность</div>
+        </div>
+      </div>
+
+      <h3 style="margin-top: 40px;">Академические оценки</h3>
+      <table class="grades-table">
+        <thead>
+          <tr>
+            <th>Дисциплина</th>
+            <th>Оценка</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Веб-технологии</td>
+            <td>5</td>
+          </tr>
+          <tr>
+            <td>Основы программирования</td>
+            <td>5</td>
+          </tr>
+          <tr>
+            <td>Дизайн интерфейсов</td>
+            <td>4</td>
+          </tr>
+          <tr>
+            <td>Базы данных</td>
+            <td>4</td>
+          </tr>
+          <tr>
+            <td>Алгоритмы и структуры данных</td>
+            <td>5</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Контактная форма -->
+  <section id="contact" class="fade-in">
+    <div class="container">
+      <h2>Связаться со мной</h2>
+      <form class="contact-form" id="contactForm">
+        <div class="form-group">
+          <label for="name">Имя</label>
+          <input type="text" id="name" required>
+          <div class="error" id="nameError"></div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" required>
+          <div class="error" id="emailError"></div>
+        </div>
+        <div class="form-group">
+          <label for="message">Сообщение</label>
+          <textarea id="message" required></textarea>
+          <div class="error" id="messageError"></div>
+        </div>
+        <button type="submit" class="btn">Отправить</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Подвал -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Владимир Сафонов. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Плавная прокрутка к якорям
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          window.scrollTo({
+            top: target.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // Анимация появления при прокрутке
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('appear');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-in').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Аккордеон для опыта работы
+    function toggleJob(element) {
+      const content = element.nextElementSibling;
+      content.classList.toggle('show');
+    }
+
+    // Валидация формы
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      let isValid = true;
+
+      // Очистка ошибок
+      document.querySelectorAll('.error').forEach(el => el.textContent = '');
+
+      // Валидация имени
+      const name = document.getElementById('name').value.trim();
+      if (name.length < 2) {
+        document.getElementById('nameError').textContent = 'Имя должно содержать минимум 2 символа';
+        isValid = false;
+      }
+
+      // Валидация email
+      const email = document.getElementById('email').value.trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        document.getElementById('emailError').textContent = 'Введите корректный email';
+        isValid = false;
+      }
+
+      // Валидация сообщения
+      const message = document.getElementById('message').value.trim();
+      if (message.length < 10) {
+        document.getElementById('messageError').textContent = 'Сообщение должно содержать минимум 10 символов';
+        isValid = false;
+      }
+
+      if (isValid) {
+        alert('Спасибо! Ваше сообщение отправлено.');
+        this.reset();
+      }
+    });
+  </script>
+</body>
+</html>

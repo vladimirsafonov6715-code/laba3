@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Лаба 3</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+      display: flex;
+      justify-content: center;
+      padding: 30px;
+    }
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 30px;
+      width: 500px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    h2 { color: #333; margin-bottom: 5px; }
+    p.subtitle { color: #777; font-size: 13px; margin-bottom: 20px; }
+    h3 { font-size: 15px; margin-bottom: 8px; color: #444; }
+    .row { display: flex; gap: 8px; margin-bottom: 8px; align-items: center; }
+    input[type="number"] {
+      width: 100px;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+    button {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 5px;
+      background: #28a745;
+      color: white;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    button:hover { background: #218838; }
+    .result {
+      background: #e9f7ef;
+      padding: 8px 12px;
+      border-radius: 5px;
+      font-size: 14px;
+      margin-bottom: 20px;
+      color: #333;
+    }
+    .result.false {
+      background: #fdecea;
+      color: #c0392b;
+    }
+    hr { border: none; border-top: 1px solid #eee; margin: 20px 0; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Индивидуальное задание 1</h2>
+    <p class="subtitle">Реализация функций: min(a,b), max(a,b), equal(a,b)</p>
+
+    <!-- MIN -->
+    <h3>1. Нахождение минимума двух чисел (min)</h3>
+    <div class="row">
+      <input type="number" id="min_a" value="-2">
+      <input type="number" id="min_b" value="2">
+      <button onclick="findMin()">Найти минимум</button>
+    </div>
+    <div class="result" id="min_result">—</div>
+
+    <hr>
+
+    <!-- MAX -->
+    <h3>2. Нахождение максимума двух чисел (max)</h3>
+    <div class="row">
+      <input type="number" id="max_a" value="312">
+      <input type="number" id="max_b" value="3">
+      <button onclick="findMax()">Найти максимум</button>
+    </div>
+    <div class="result" id="max_result">—</div>
+
+    <hr>
+
+    <!-- EQUAL -->
+    <h3>3. Проверка на равенство двух чисел (equal)</h3>
+    <div class="row">
+      <input type="number" id="eq_a" value="13">
+      <input type="number" id="eq_b" value="31">
+      <button onclick="checkEqual()">Проверить равенство</button>
+    </div>
+    <div class="result" id="eq_result">—</div>
+  </div>
+
+  <script>
+    function min(a, b) {
+      return a < b ? a : b;
+    }
+
+    function max(a, b) {
+      return a > b ? a : b;
+    }
+
+    function equal(a, b) {
+      return a === b;
+    }
+
+    function findMin() {
+      let a = Number(document.getElementById("min_a").value);
+      let b = Number(document.getElementById("min_b").value);
+      let res = min(a, b);
+      document.getElementById("min_result").textContent = `min(${a}, ${b}) = ${res}`;
+    }
+
+    function findMax() {
+      let a = Number(document.getElementById("max_a").value);
+      let b = Number(document.getElementById("max_b").value);
+      let res = max(a, b);
+      document.getElementById("max_result").textContent = `max(${a}, ${b}) = ${res}`;
+    }
+
+    function checkEqual() {
+      let a = Number(document.getElementById("eq_a").value);
+      let b = Number(document.getElementById("eq_b").value);
+      let res = equal(a, b);
+      let el = document.getElementById("eq_result");
+      if (res) {
+        el.textContent = `equal(${a}, ${b}) = true ✔ (числа равны)`;
+        el.className = "result";
+      } else {
+        el.textContent = `equal(${a}, ${b}) = false ✖ (числа не равны)`;
+        el.className = "result false";
+      }
+    }
+  </script>
+</body>
+</html>

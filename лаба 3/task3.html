@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Задание 3 — Уточнение возраста</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 24px;
+            padding: 50px 40px;
+            max-width: 480px;
+            width: 90%;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 12px;
+            background: linear-gradient(90deg, #f6d365, #fda085);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .info-box {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 25px;
+        }
+
+        .info-box p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .info-box .highlight {
+            color: #fda085;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        button {
+            padding: 14px 40px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #f6d365, #fda085);
+            color: #1a1a2e;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(253, 160, 133, 0.5);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .emoji {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="emoji">🎂</div>
+        <h1>Уточнение возраста</h1>
+        <p class="subtitle">Скрипт спросит ваш возраст и уточнит его</p>
+
+        <div class="info-box">
+            <p>Нажмите кнопку ниже, чтобы запустить скрипт.</p>
+            <p>Он спросит ваш возраст через <span class="highlight">prompt</span></p>
+            <p>Затем уточнит через <span class="highlight">confirm</span></p>
+            <p>Если нажать <span class="highlight">Отмена</span> — спросит заново</p>
+        </div>
+
+        <button id="startBtn">Запустить скрипт</button>
+    </div>
+
+    <script>
+        document.getElementById("startBtn").addEventListener("click", function () {
+            var confirmed = false;
+
+            while (!confirmed) {
+                // Спрашиваем возраст
+                var age = prompt("Введите ваш возраст:", "");
+
+                // Если пользователь нажал Отмена в prompt — выходим совсем
+                if (age === null) {
+                    alert("Вы отменили ввод. До свидания!");
+                    return;
+                }
+
+                // Если пустая строка
+                if (age === "") {
+                    alert("Вы не ввели возраст! Попробуйте снова.");
+                    continue;
+                }
+
+                // Уточняем возраст через confirm
+                confirmed = confirm("Вам действительно " + age + " лет?");
+
+                if (confirmed) {
+                    alert("Спасибо! Ваш возраст: " + age + " лет.");
+                }
+                // Если нажали Отмена в confirm — цикл повторится
+            }
+        });
+    </script>
+</body>
+</html>

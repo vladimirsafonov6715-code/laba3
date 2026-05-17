@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Задание № 2</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #2c3e6b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    h2 {
+      color: white;
+      position: absolute;
+      top: 20px;
+      left: 30px;
+      font-size: 18px;
+    }
+    .card {
+      background: #3d4f7c;
+      border-radius: 12px;
+      padding: 40px;
+      width: 500px;
+      color: white;
+    }
+    .card h3 {
+      margin-bottom: 10px;
+      font-size: 20px;
+    }
+    .card p {
+      font-size: 14px;
+      color: #bbb;
+      margin-bottom: 20px;
+    }
+    button {
+      background: #6c5ce7;
+      color: white;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 20px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    button:hover { background: #5a4bd1; }
+  </style>
+</head>
+<body>
+  <h2>Задание № 2</h2>
+
+  <div class="card">
+    <h3>Индивидуальное задание 2</h3>
+    <p>Объявление переменных name и admin, копирование значения, вывод через alert.</p>
+    <button onclick="runTask2()">Запустить скрипт</button>
+  </div>
+
+  <script>
+    function runTask2() {
+      // Запрашиваем имя у пользователя
+      var name = prompt("Введите ваше имя:", "");
+
+      // Если нажал Отмена — выходим
+      if (name === null) return;
+
+      // Копируем name в admin
+      var admin = name;
+
+      // Выводим admin
+      alert("admin = " + admin);
+    }
+  </script>
+</body>
+</html>
